@@ -14,6 +14,9 @@
 [ext_resource type="PackedScene" uid="uid://dr6aiafs7ucm6" path="res://Scenes/crate.tscn" id="11_rku1e"]
 [ext_resource type="AudioStream" uid="uid://cv0en1avv0chq" path="res://resources/audio/dragon-studio-simple-whoosh-382724.mp3" id="13_rfjv2"]
 [ext_resource type="PackedScene" uid="uid://byl58ls18p6r6" path="res://Scenes/door.tscn" id="14_1phco"]
+[ext_resource type="PackedScene" uid="uid://ca677dodlgavy" path="res://Scenes/tent.tscn" id="15_nb51f"]
+[ext_resource type="PackedScene" uid="uid://c0n4fus3rvjwm" path="res://Scenes/lamp_post.tscn" id="16_nnt18"]
+[ext_resource type="PackedScene" uid="uid://cqe7rna05u04q" path="res://Scenes/touch_controls.tscn" id="17_ewbju"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_662ny"]
 size = Vector2(6, 11)
@@ -211,7 +214,7 @@ script = ExtResource("1_qxrlw")
 
 [node name="player" parent="." unique_id=789829972 instance=ExtResource("5_i6g32")]
 z_index = 10
-position = Vector2(-246, 146)
+position = Vector2(5860.9995, -976.9999)
 scale = Vector2(0.8, 0.8)
 collision_layer = 7
 
@@ -229,6 +232,8 @@ process_mode = 3
 [node name="Fade_transition" parent="CanvasLayer" unique_id=1398480478 instance=ExtResource("2_wrm1d")]
 
 [node name="Water_transition" parent="CanvasLayer" unique_id=7010909 instance=ExtResource("3_3dryh")]
+process_mode = 3
+z_index = 150
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=927176751 instance=ExtResource("5_v158k")]
 layer = 5
@@ -365,7 +370,7 @@ randomness = 1.0
 process_material = SubResource("ParticleProcessMaterial_662ny")
 
 [node name="WindArea4" parent="Fans" unique_id=707011668 instance=ExtResource("6_1l0tm")]
-position = Vector2(2086, -456)
+position = Vector2(2116, -488)
 speed = Vector2(0, -180)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Fans/WindArea4" unique_id=1043767640]
@@ -622,6 +627,34 @@ position = Vector2(5763, -789)
 position = Vector2(22.5, 29)
 shape = SubResource("RectangleShape2D_n5dtg")
 
+[node name="Tent" type="Node2D" parent="." unique_id=1669204856]
+
+[node name="tent" parent="Tent" unique_id=895881774 instance=ExtResource("15_nb51f")]
+z_index = 100
+position = Vector2(6197, -752)
+collision_layer = 4
+collision_mask = 4
+
+[node name="Lamp Posts" type="Node2D" parent="." unique_id=1812042494]
+modulate = Color(0.4351923, 0.43519226, 0.43519226, 1)
+
+[node name="lamp_post" parent="Lamp Posts" unique_id=121603762 instance=ExtResource("16_nnt18")]
+position = Vector2(6254, -744)
+
+[node name="lamp_post2" parent="Lamp Posts" unique_id=1883747285 instance=ExtResource("16_nnt18")]
+position = Vector2(6137, -744)
+
+[node name="lamp_post3" parent="Lamp Posts" unique_id=1325704315 instance=ExtResource("16_nnt18")]
+position = Vector2(5658, -744)
+
+[node name="Control - Touch Controls" type="Control" parent="." unique_id=1137802486]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TouchControls" parent="Control - Touch Controls" unique_id=847505453 instance=ExtResource("17_ewbju")]
+
 [connection signal="body_entered" from="player/Create_Detector" to="." method="_on_create_detector_body_entered"]
 [connection signal="body_exited" from="player/Create_Detector" to="." method="_on_create_detector_body_exited"]
 [connection signal="body_entered" from="Killzones/Fall_Killzone" to="." method="_on_fall_killzone_body_entered"]
@@ -639,3 +672,4 @@ shape = SubResource("RectangleShape2D_n5dtg")
 [connection signal="body_entered" from="Zoom_Level" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Zoom_Level" to="." method="_on_area_2d_body_exited"]
 [connection signal="body_entered" from="Doors/CloseDoorDetector" to="." method="_on_close_door_detector_body_entered"]
+[connection signal="body_entered" from="Tent/tent" to="." method="_on_tent_body_entered"]

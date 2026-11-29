@@ -1,0 +1,684 @@
+[gd_scene format=3 uid="uid://bv61qsewghmhh"]
+
+[ext_resource type="Script" uid="uid://dwbmk8ag6gvjv" path="res://Scripts/game_night.gd" id="1_e3l1w"]
+[ext_resource type="PackedScene" uid="uid://db68boeipcagv" path="res://Scenes/player.tscn" id="2_e3l1w"]
+[ext_resource type="PackedScene" uid="uid://5f5kcyydua6c" path="res://Scenes/map_night.tscn" id="3_e3l1w"]
+[ext_resource type="PackedScene" uid="uid://b38fu7ldixv1d" path="res://Scenes/fade_transition.tscn" id="3_rnrph"]
+[ext_resource type="PackedScene" uid="uid://dap7kj6j0wtge" path="res://Scenes/water_transition.tscn" id="4_pba76"]
+[ext_resource type="PackedScene" uid="uid://d1wlrtty0cvmh" path="res://Scenes/pause_menu.tscn" id="5_6qiwv"]
+[ext_resource type="PackedScene" uid="uid://cb6o0iqrpk111" path="res://Scenes/tracker.tscn" id="6_uvbu0"]
+[ext_resource type="PackedScene" uid="uid://cp6gtr6lf4wab" path="res://Scenes/wind_area.tscn" id="8_3hun1"]
+[ext_resource type="Texture2D" uid="uid://y8tsvrcuulsr" path="res://Sprites/fan.png" id="9_q5ntd"]
+[ext_resource type="PackedScene" uid="uid://dr6aiafs7ucm6" path="res://Scenes/crate.tscn" id="10_r2uej"]
+[ext_resource type="PackedScene" uid="uid://dgga0x8ltpcuh" path="res://Scenes/flag.tscn" id="11_vchrb"]
+[ext_resource type="PackedScene" uid="uid://djjfcvaj83lxo" path="res://Scenes/waypoint_marker.tscn" id="12_o0nwk"]
+[ext_resource type="AudioStream" uid="uid://cv0en1avv0chq" path="res://resources/audio/dragon-studio-simple-whoosh-382724.mp3" id="13_570xb"]
+[ext_resource type="PackedScene" uid="uid://byl58ls18p6r6" path="res://Scenes/door.tscn" id="14_btjyi"]
+[ext_resource type="PackedScene" uid="uid://ca677dodlgavy" path="res://Scenes/tent.tscn" id="15_tedi4"]
+[ext_resource type="PackedScene" uid="uid://c0n4fus3rvjwm" path="res://Scenes/lamp_post.tscn" id="16_e3l1w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_662ny"]
+size = Vector2(6, 11)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_662ny"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rku1e"]
+size = Vector2(76, 39.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2u5hx"]
+size = Vector2(157, 57)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1phco"]
+size = Vector2(78, 57)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nb51f"]
+size = Vector2(153, 41.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nnt18"]
+size = Vector2(122, 41.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6pqpv"]
+size = Vector2(267, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rfjv2"]
+size = Vector2(1255, 690)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4fw4"]
+atlas = ExtResource("9_q5ntd")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ldgsr"]
+atlas = ExtResource("9_q5ntd")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o5yvi"]
+atlas = ExtResource("9_q5ntd")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rku1e"]
+atlas = ExtResource("9_q5ntd")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rfjv2"]
+atlas = ExtResource("9_q5ntd")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1phco"]
+atlas = ExtResource("9_q5ntd")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nb51f"]
+atlas = ExtResource("9_q5ntd")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nnt18"]
+atlas = ExtResource("9_q5ntd")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewbju"]
+atlas = ExtResource("9_q5ntd")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85qyi"]
+atlas = ExtResource("9_q5ntd")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_662ny"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4fw4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ldgsr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o5yvi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rku1e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rfjv2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1phco")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nb51f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nnt18")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewbju")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85qyi")
+}],
+"loop": 2,
+"name": &"default",
+"speed": 50.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_005ff"]
+size = Vector2(20, 42)
+
+[sub_resource type="Gradient" id="Gradient_1l0tm"]
+offsets = PackedFloat32Array(0.5672269, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_005ff"]
+gradient = SubResource("Gradient_1l0tm")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_662ny"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(10, 1, 1)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+angle_min = 1.0728835e-05
+angle_max = 90.000015
+gravity = Vector3(0, -50, 0)
+color_ramp = SubResource("GradientTexture1D_005ff")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hui80"]
+size = Vector2(240, 358)
+
+[sub_resource type="Animation" id="Animation_nb51f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(5592, -790)]
+}
+
+[sub_resource type="Animation" id="Animation_1phco"]
+resource_name = "close_door"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(5592, -650), Vector2(5592, -790)]
+}
+
+[sub_resource type="Animation" id="Animation_nnt18"]
+resource_name = "open_door"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(5592, -790), Vector2(5592, -650)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ewbju"]
+_data = {
+&"RESET": SubResource("Animation_nb51f"),
+&"close_door": SubResource("Animation_1phco"),
+&"open_door": SubResource("Animation_nnt18")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n5dtg"]
+size = Vector2(139, 78)
+
+[node name="game_night" type="Node2D" unique_id=1126370356]
+script = ExtResource("1_e3l1w")
+
+[node name="player" parent="." unique_id=789829972 instance=ExtResource("2_e3l1w")]
+z_index = 10
+position = Vector2(6175, -747)
+scale = Vector2(0.8, 0.8)
+collision_layer = 7
+
+[node name="Create_Detector" type="Area2D" parent="player" unique_id=1946503375]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player/Create_Detector" unique_id=1407733334]
+position = Vector2(0, 10.5)
+shape = SubResource("RectangleShape2D_662ny")
+
+[node name="map_nightvis" parent="." unique_id=875968759 instance=ExtResource("3_e3l1w")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=727159456]
+process_mode = 3
+
+[node name="Fade_transition" parent="CanvasLayer" unique_id=1398480478 instance=ExtResource("3_rnrph")]
+
+[node name="Water_transition" parent="CanvasLayer" unique_id=7010909 instance=ExtResource("4_pba76")]
+process_mode = 3
+z_index = 150
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=927176751 instance=ExtResource("5_6qiwv")]
+layer = 5
+
+[node name="Tracker" parent="CanvasLayer" unique_id=302641040 instance=ExtResource("6_uvbu0")]
+
+[node name="Killzones" type="Node2D" parent="." unique_id=353347253]
+
+[node name="Fall_Killzone" type="Area2D" parent="Killzones" unique_id=126682161]
+position = Vector2(-185, 475)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzones/Fall_Killzone" unique_id=832180609]
+shape = SubResource("WorldBoundaryShape2D_662ny")
+
+[node name="Water1Killzone" type="Area2D" parent="Killzones" unique_id=1191145100]
+z_index = 100
+position = Vector2(1048, 192)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzones/Water1Killzone" unique_id=1641371647]
+position = Vector2(0, 8.75)
+shape = SubResource("RectangleShape2D_rku1e")
+
+[node name="Water1Killzone2" type="Area2D" parent="Killzones" unique_id=1496213678]
+z_index = 100
+position = Vector2(544, 335)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzones/Water1Killzone2" unique_id=1873653890]
+shape = SubResource("RectangleShape2D_2u5hx")
+
+[node name="Water1Killzone3" type="Area2D" parent="Killzones" unique_id=1759984449]
+z_index = 100
+position = Vector2(3044, -639)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzones/Water1Killzone3" unique_id=31247895]
+position = Vector2(4, 0)
+shape = SubResource("RectangleShape2D_1phco")
+
+[node name="Water1Killzone4" type="Area2D" parent="Killzones" unique_id=1926285555]
+z_index = 100
+position = Vector2(2838, -704)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzones/Water1Killzone4" unique_id=1802936577]
+position = Vector2(41.5, -7.75)
+shape = SubResource("RectangleShape2D_nb51f")
+
+[node name="Water1Killzone5" type="Area2D" parent="Killzones" unique_id=1115494191]
+z_index = 100
+position = Vector2(2646, -705)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzones/Water1Killzone5" unique_id=506925434]
+position = Vector2(57, -7.75)
+shape = SubResource("RectangleShape2D_nnt18")
+
+[node name="Killzone4" type="Area2D" parent="Killzones" unique_id=971213295]
+position = Vector2(2328, -633)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzones/Killzone4" unique_id=905607079]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_6pqpv")
+
+[node name="Killzone5" type="Area2D" parent="Killzones" unique_id=238812233]
+position = Vector2(4098, -55)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzones/Killzone5" unique_id=778521786]
+position = Vector2(4, 294)
+shape = SubResource("RectangleShape2D_rfjv2")
+
+[node name="Fans" type="Node2D" parent="." unique_id=1291999874]
+process_mode = 3
+z_index = 1
+
+[node name="WindArea" parent="Fans" unique_id=1640412854 instance=ExtResource("8_3hun1")]
+position = Vector2(1516, 72)
+speed = Vector2(0, -200)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Fans/WindArea" unique_id=760930432]
+sprite_frames = SubResource("SpriteFrames_662ny")
+autoplay = "default"
+frame_progress = 0.89350265
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fans/WindArea" unique_id=986757307]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_005ff")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Fans/WindArea" unique_id=1444639780]
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_662ny")
+
+[node name="WindArea2" parent="Fans" unique_id=2091374960 instance=ExtResource("8_3hun1")]
+position = Vector2(996, 168)
+speed = Vector2(0, -80)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Fans/WindArea2" unique_id=747186090]
+sprite_frames = SubResource("SpriteFrames_662ny")
+autoplay = "default"
+frame_progress = 0.89350265
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fans/WindArea2" unique_id=1086555914]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_005ff")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Fans/WindArea2" unique_id=607818805]
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_662ny")
+
+[node name="WindArea3" parent="Fans" unique_id=500014284 instance=ExtResource("8_3hun1")]
+position = Vector2(2456, -360)
+speed = Vector2(0, -80)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Fans/WindArea3" unique_id=833581258]
+sprite_frames = SubResource("SpriteFrames_662ny")
+autoplay = "default"
+frame_progress = 0.89350265
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fans/WindArea3" unique_id=1462237895]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_005ff")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Fans/WindArea3" unique_id=333402273]
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_662ny")
+
+[node name="WindArea4" parent="Fans" unique_id=707011668 instance=ExtResource("8_3hun1")]
+position = Vector2(2116, -488)
+speed = Vector2(0, -180)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Fans/WindArea4" unique_id=1043767640]
+sprite_frames = SubResource("SpriteFrames_662ny")
+autoplay = "default"
+frame_progress = 0.89350265
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fans/WindArea4" unique_id=1428768825]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_005ff")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Fans/WindArea4" unique_id=901312362]
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_662ny")
+
+[node name="WindArea12" parent="Fans" unique_id=1796402393 instance=ExtResource("8_3hun1")]
+position = Vector2(1993, -584)
+speed = Vector2(0, -90)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Fans/WindArea12" unique_id=40258299]
+sprite_frames = SubResource("SpriteFrames_662ny")
+autoplay = "default"
+frame_progress = 0.89350265
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fans/WindArea12" unique_id=34430561]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_005ff")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Fans/WindArea12" unique_id=188185842]
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_662ny")
+
+[node name="WindArea13" parent="Fans" unique_id=1067599546 instance=ExtResource("8_3hun1")]
+position = Vector2(2593, -696)
+speed = Vector2(0, -160)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Fans/WindArea13" unique_id=1212972022]
+sprite_frames = SubResource("SpriteFrames_662ny")
+autoplay = "default"
+frame_progress = 0.89350265
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fans/WindArea13" unique_id=334855721]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_005ff")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Fans/WindArea13" unique_id=1132402766]
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_662ny")
+
+[node name="WindArea5" parent="Fans" unique_id=312497469 instance=ExtResource("8_3hun1")]
+position = Vector2(2941, -840)
+speed = Vector2(0, -190)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Fans/WindArea5" unique_id=290788715]
+sprite_frames = SubResource("SpriteFrames_662ny")
+autoplay = "default"
+frame_progress = 0.89350265
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fans/WindArea5" unique_id=1764717077]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_005ff")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Fans/WindArea5" unique_id=1128214971]
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_662ny")
+
+[node name="WindArea6" parent="Fans" unique_id=424160094 instance=ExtResource("8_3hun1")]
+position = Vector2(2813, -1032)
+speed = Vector2(0, -150)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Fans/WindArea6" unique_id=1213963476]
+sprite_frames = SubResource("SpriteFrames_662ny")
+autoplay = "default"
+frame_progress = 0.89350265
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fans/WindArea6" unique_id=623815734]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_005ff")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Fans/WindArea6" unique_id=1645306932]
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_662ny")
+
+[node name="WindArea7" parent="Fans" unique_id=1442870275 instance=ExtResource("8_3hun1")]
+position = Vector2(3457, -696)
+speed = Vector2(0, -80)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Fans/WindArea7" unique_id=2052174237]
+sprite_frames = SubResource("SpriteFrames_662ny")
+autoplay = "default"
+frame_progress = 0.89350265
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fans/WindArea7" unique_id=1435167305]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_005ff")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Fans/WindArea7" unique_id=1567473168]
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_662ny")
+
+[node name="WindArea8" parent="Fans" unique_id=975448778 instance=ExtResource("8_3hun1")]
+position = Vector2(3660, -712)
+speed = Vector2(0, -110)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Fans/WindArea8" unique_id=1411084985]
+sprite_frames = SubResource("SpriteFrames_662ny")
+autoplay = "default"
+frame_progress = 0.89350265
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fans/WindArea8" unique_id=345158789]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_005ff")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Fans/WindArea8" unique_id=1066548845]
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_662ny")
+
+[node name="WindArea9" parent="Fans" unique_id=1561953663 instance=ExtResource("8_3hun1")]
+position = Vector2(3877, -792)
+speed = Vector2(0, -100)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Fans/WindArea9" unique_id=221630508]
+sprite_frames = SubResource("SpriteFrames_662ny")
+autoplay = "default"
+frame_progress = 0.89350265
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fans/WindArea9" unique_id=728779496]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_005ff")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Fans/WindArea9" unique_id=900362949]
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_662ny")
+
+[node name="WindArea10" parent="Fans" unique_id=73016778 instance=ExtResource("8_3hun1")]
+position = Vector2(4020, -872)
+speed = Vector2(0, -80)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Fans/WindArea10" unique_id=634893685]
+sprite_frames = SubResource("SpriteFrames_662ny")
+autoplay = "default"
+frame_progress = 0.89350265
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fans/WindArea10" unique_id=931090841]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_005ff")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Fans/WindArea10" unique_id=1772680830]
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_662ny")
+
+[node name="WindArea11" parent="Fans" unique_id=947533859 instance=ExtResource("8_3hun1")]
+position = Vector2(4116, -776)
+speed = Vector2(0, -200)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Fans/WindArea11" unique_id=826867271]
+sprite_frames = SubResource("SpriteFrames_662ny")
+autoplay = "default"
+frame_progress = 0.89350265
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fans/WindArea11" unique_id=525160796]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_005ff")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Fans/WindArea11" unique_id=2078392859]
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_662ny")
+
+[node name="Crates" type="Node2D" parent="." unique_id=87386635]
+
+[node name="Crate" parent="Crates" unique_id=1344490503 groups=["Crate"] instance=ExtResource("10_r2uej")]
+position = Vector2(1211, 148)
+
+[node name="Crate2" parent="Crates" unique_id=375440363 groups=["Crate"] instance=ExtResource("10_r2uej")]
+position = Vector2(1831, -231)
+
+[node name="Crate4" parent="Crates" unique_id=150646730 groups=["Crate"] instance=ExtResource("10_r2uej")]
+position = Vector2(1651, -233)
+
+[node name="Crate3" parent="Crates" unique_id=1535100117 groups=["Crate"] instance=ExtResource("10_r2uej")]
+position = Vector2(1733, -225)
+
+[node name="Crate5" parent="Crates" unique_id=1158899420 groups=["Crate"] instance=ExtResource("10_r2uej")]
+position = Vector2(2207, -351)
+
+[node name="Flags" type="Node2D" parent="." unique_id=451615361]
+
+[node name="Flag1" parent="Flags" unique_id=1652548891 instance=ExtResource("11_vchrb")]
+position = Vector2(1377, 35)
+
+[node name="WaypointMarker" parent="Flags/Flag1" unique_id=1013377616 instance=ExtResource("12_o0nwk")]
+on_screen_offset = Vector2(0.5, -50)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Flags/Flag1" unique_id=293824411]
+position = Vector2(57, -127)
+shape = SubResource("RectangleShape2D_hui80")
+
+[node name="Flag2" parent="Flags" unique_id=1401765451 instance=ExtResource("11_vchrb")]
+position = Vector2(2557, -728)
+
+[node name="WaypointMarker" parent="Flags/Flag2" unique_id=831918541 instance=ExtResource("12_o0nwk")]
+on_screen_offset = Vector2(0.5, -50)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Flags/Flag2" unique_id=1115532744]
+position = Vector2(57, -127)
+shape = SubResource("RectangleShape2D_hui80")
+
+[node name="Flag3" parent="Flags" unique_id=328384328 instance=ExtResource("11_vchrb")]
+position = Vector2(3257, -727)
+
+[node name="WaypointMarker" parent="Flags/Flag3" unique_id=1103422576 instance=ExtResource("12_o0nwk")]
+on_screen_offset = Vector2(0.5, -50)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Flags/Flag3" unique_id=1451514561]
+position = Vector2(57, -127)
+shape = SubResource("RectangleShape2D_hui80")
+
+[node name="Flag4" parent="Flags" unique_id=628453260 instance=ExtResource("11_vchrb")]
+position = Vector2(5227, -757)
+
+[node name="WaypointMarker" parent="Flags/Flag4" unique_id=961122430 instance=ExtResource("12_o0nwk")]
+on_screen_offset = Vector2(0.5, -50)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Flags/Flag4" unique_id=1539237125]
+position = Vector2(57, -127)
+shape = SubResource("RectangleShape2D_hui80")
+
+[node name="Audio" type="Node" parent="." unique_id=875530759]
+
+[node name="FanWhoosh" type="AudioStreamPlayer" parent="Audio" unique_id=902356633]
+stream = ExtResource("13_570xb")
+
+[node name="Doors" type="Node2D" parent="." unique_id=1260812130]
+z_index = 1
+
+[node name="Door1" parent="Doors" unique_id=1990734891 instance=ExtResource("14_btjyi")]
+position = Vector2(5592, -790)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Doors/Door1" unique_id=22642325]
+libraries/ = SubResource("AnimationLibrary_ewbju")
+
+[node name="CloseDoorDetector" type="Area2D" parent="Doors" unique_id=263126808]
+position = Vector2(5763, -789)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doors/CloseDoorDetector" unique_id=60318244]
+position = Vector2(22.5, 29)
+shape = SubResource("RectangleShape2D_n5dtg")
+
+[node name="Tent" type="Node2D" parent="." unique_id=1669204856]
+z_index = 1
+
+[node name="tent" parent="Tent" unique_id=895881774 instance=ExtResource("15_tedi4")]
+z_index = 100
+position = Vector2(6197, -752)
+
+[node name="Lamp Posts" type="Node2D" parent="." unique_id=1812042494]
+z_index = 1
+
+[node name="lamp_post" parent="Lamp Posts" unique_id=121603762 instance=ExtResource("16_e3l1w")]
+position = Vector2(6254, -744)
+
+[node name="lamp_post2" parent="Lamp Posts" unique_id=1883747285 instance=ExtResource("16_e3l1w")]
+position = Vector2(6137, -744)
+
+[node name="lamp_post3" parent="Lamp Posts" unique_id=1325704315 instance=ExtResource("16_e3l1w")]
+position = Vector2(5658, -744)
+
+[node name="lamp_post4" parent="Lamp Posts" unique_id=674344703 instance=ExtResource("16_e3l1w")]
+position = Vector2(5387, -744)
+
+[node name="lamp_post5" parent="Lamp Posts" unique_id=1184674108 instance=ExtResource("16_e3l1w")]
+position = Vector2(4811, -744)
+
+[node name="lamp_post6" parent="Lamp Posts" unique_id=1545132083 instance=ExtResource("16_e3l1w")]
+position = Vector2(3186, -712)
+
+[node name="lamp_post7" parent="Lamp Posts" unique_id=1471793756 instance=ExtResource("16_e3l1w")]
+position = Vector2(1674, -216)
+
+[node name="lamp_post8" parent="Lamp Posts" unique_id=2000620456 instance=ExtResource("16_e3l1w")]
+position = Vector2(1216, 152)
+
+[node name="lamp_post9" parent="Lamp Posts" unique_id=1240852924 instance=ExtResource("16_e3l1w")]
+position = Vector2(1460, 56)
+
+[node name="lamp_post10" parent="Lamp Posts" unique_id=832989481 instance=ExtResource("16_e3l1w")]
+position = Vector2(868, 152)
+
+[node name="lamp_post11" parent="Lamp Posts" unique_id=191485729 instance=ExtResource("16_e3l1w")]
+position = Vector2(642, 152)
+
+[node name="lamp_post12" parent="Lamp Posts" unique_id=51015053 instance=ExtResource("16_e3l1w")]
+position = Vector2(377, 152)
+
+[node name="lamp_post13" parent="Lamp Posts" unique_id=570446849 instance=ExtResource("16_e3l1w")]
+position = Vector2(208, 184)
+
+[node name="lamp_post14" parent="Lamp Posts" unique_id=1289438627 instance=ExtResource("16_e3l1w")]
+position = Vector2(-98, 184)
+
+[connection signal="body_entered" from="player/Create_Detector" to="." method="_on_create_detector_body_entered"]
+[connection signal="body_exited" from="player/Create_Detector" to="." method="_on_create_detector_body_exited"]
+[connection signal="body_entered" from="Killzones/Fall_Killzone" to="." method="_on_fall_killzone_body_entered"]
+[connection signal="body_entered" from="Killzones/Water1Killzone" to="." method="_on_water_1_killzone_body_entered"]
+[connection signal="body_entered" from="Killzones/Water1Killzone2" to="." method="_on_water_1_killzone_2_body_entered"]
+[connection signal="body_entered" from="Killzones/Water1Killzone3" to="." method="_on_water_1_killzone_3_body_entered"]
+[connection signal="body_entered" from="Killzones/Water1Killzone4" to="." method="_on_water_1_killzone_4_body_entered"]
+[connection signal="body_entered" from="Killzones/Water1Killzone5" to="." method="_on_water_1_killzone_5_body_entered"]
+[connection signal="body_entered" from="Killzones/Killzone4" to="." method="_on_killzone_4_body_entered"]
+[connection signal="body_entered" from="Killzones/Killzone5" to="." method="_on_killzone_5_body_entered"]
+[connection signal="body_entered" from="Flags/Flag1" to="." method="_on_flag_1_body_entered"]
+[connection signal="body_entered" from="Flags/Flag2" to="." method="_on_flag_2_body_entered"]
+[connection signal="body_entered" from="Flags/Flag3" to="." method="_on_flag_3_body_entered"]
+[connection signal="body_entered" from="Flags/Flag4" to="." method="_on_flag_4_body_entered"]
+[connection signal="body_entered" from="Doors/CloseDoorDetector" to="." method="_on_close_door_detector_body_entered"]
+[connection signal="body_entered" from="Tent/tent" to="." method="_on_tent_body_entered"]

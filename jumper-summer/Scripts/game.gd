@@ -166,4 +166,11 @@ func _on_close_door_detector_body_entered(body: Node2D) -> void:
 		door_closed_already = true
 	else:
 		pass
-	
+
+func _on_tent_body_entered(body: Node2D) -> void:
+	print("Body entered.")
+	$CanvasLayer/Water_transition.show()
+	$CanvasLayer/Water_transition/AnimatedSprite2D.play("fade_in")
+	await $CanvasLayer/Water_transition/AnimatedSprite2D.animation_finished
+	$CanvasLayer/Water_transition.hide()
+	get_tree().change_scene_to_file("res://Scenes/game_night.tscn")

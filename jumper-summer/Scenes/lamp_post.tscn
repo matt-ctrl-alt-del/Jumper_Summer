@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c0n4fus3rvjwm"]
+
+[ext_resource type="Texture2D" uid="uid://cnoj3d6viuevy" path="res://Sprites/lamp_post.png" id="1_la7ei"]
+
+[node name="lamp_post" type="Sprite2D" unique_id=121603762]
+texture = ExtResource("1_la7ei")

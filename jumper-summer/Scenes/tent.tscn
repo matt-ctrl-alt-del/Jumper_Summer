@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ca677dodlgavy"]
+
+[ext_resource type="Texture2D" uid="uid://dbl8qa1utrot5" path="res://Sprites/tent.png" id="1_2jy8h"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_2u5hx"]
+points = PackedVector2Array(-38, -15, -27, -27, 36, -6, 36, 32, -38, 32)
+
+[node name="tent" type="Area2D" unique_id=895881774]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=988009747]
+texture = ExtResource("1_2jy8h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=230610803]
+z_index = 1
+shape = SubResource("ConvexPolygonShape2D_2u5hx")
