@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://r5r362m4p0kg" path="res://Scripts/player.gd" id="1_v0iea"]
 [ext_resource type="Texture2D" uid="uid://dbcfckmhdu33d" path="res://Sprites/player/player_sprite.png" id="2_cvnsp"]
 [ext_resource type="AudioStream" uid="uid://f1fpnyqummta" path="res://resources/audio/freesound_community-pixel-death-66829.mp3" id="3_6t5aa"]
+[ext_resource type="Script" uid="uid://bd5m4s5j3mivd" path="res://Scripts/camera_2d.gd" id="3_vgqql"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vgqql"]
 height = 28.0
@@ -235,6 +236,8 @@ animation = &"die"
 process_mode = 3
 zoom = Vector2(3, 3)
 position_smoothing_enabled = true
+script = ExtResource("3_vgqql")
+shake_decay = 0.3
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=578960189]
 position = Vector2(0, 13)

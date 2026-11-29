@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://byl58ls18p6r6"]
+
+[ext_resource type="Texture2D" uid="uid://b0bwa0kur8kr" path="res://Sprites/map/tilemap.png" id="1_w6aom"]
+[ext_resource type="Script" uid="uid://bd5m4s5j3mivd" path="res://Scripts/camera_2d.gd" id="2_p0e35"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_662ny"]
+size = Vector2(96, 147)
+
+[node name="door" type="StaticBody2D" unique_id=1990734891]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=653146794]
+position = Vector2(0, -2)
+scale = Vector2(3, 3)
+texture = ExtResource("1_w6aom")
+region_enabled = true
+region_rect = Rect2(224, 175, 32, 49)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1199763930]
+position = Vector2(0, -2.5)
+shape = SubResource("RectangleShape2D_662ny")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=870188588]
+zoom = Vector2(3, 3)
+script = ExtResource("2_p0e35")
