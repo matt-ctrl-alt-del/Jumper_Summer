@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dhg4mbavi0rbb" path="res://Sprites/ui/touch_controls/icon_arrow_left.png" id="1_s3nib"]
 [ext_resource type="Texture2D" uid="uid://b021c65i37e8x" path="res://Sprites/ui/touch_controls/icon_arrow_right.png" id="2_qpyqi"]
 [ext_resource type="Texture2D" uid="uid://beclieirnahq3" path="res://Sprites/ui/touch_controls/icon_jump.png" id="3_d52cv"]
+[ext_resource type="Texture2D" uid="uid://31xhg26foixu" path="res://Sprites/ui/touch_controls/icon_crouch.png" id="4_qpyqi"]
 
 [node name="TouchControls" type="CanvasLayer" unique_id=847505453]
 
@@ -26,3 +27,10 @@ scale = Vector2(1.25, 1.25)
 texture_normal = ExtResource("3_d52cv")
 texture_pressed = ExtResource("3_d52cv")
 action = "jump"
+
+[node name="Crouch" type="TouchScreenButton" parent="." unique_id=1645920950]
+position = Vector2(950, 505)
+scale = Vector2(1.25, 1.25)
+texture_normal = ExtResource("4_qpyqi")
+texture_pressed = ExtResource("4_qpyqi")
+action = "move_down"

@@ -16,9 +16,19 @@
 [ext_resource type="PackedScene" uid="uid://byl58ls18p6r6" path="res://Scenes/door.tscn" id="14_btjyi"]
 [ext_resource type="PackedScene" uid="uid://ca677dodlgavy" path="res://Scenes/tent.tscn" id="15_tedi4"]
 [ext_resource type="PackedScene" uid="uid://c0n4fus3rvjwm" path="res://Scenes/lamp_post.tscn" id="16_e3l1w"]
+[ext_resource type="PackedScene" uid="uid://cqe7rna05u04q" path="res://Scenes/touch_controls.tscn" id="17_rnrph"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_662ny"]
 size = Vector2(6, 11)
+
+[sub_resource type="Gradient" id="Gradient_rnrph"]
+offsets = PackedFloat32Array(0.30120483, 0.70481926)
+colors = PackedColorArray(0.9607843, 0.92941177, 0.7294118, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_005ff"]
+gradient = SubResource("Gradient_rnrph")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_662ny"]
 
@@ -221,6 +231,13 @@ collision_mask = 3
 [node name="CollisionShape2D" type="CollisionShape2D" parent="player/Create_Detector" unique_id=1407733334]
 position = Vector2(0, 10.5)
 shape = SubResource("RectangleShape2D_662ny")
+
+[node name="PointLight2D" type="PointLight2D" parent="player" unique_id=1256860475]
+position = Vector2(0, -9)
+shadow_enabled = true
+shadow_filter = 2
+texture = SubResource("GradientTexture2D_005ff")
+texture_scale = 2.0
 
 [node name="map_nightvis" parent="." unique_id=875968759 instance=ExtResource("3_e3l1w")]
 
@@ -627,44 +644,43 @@ z_index = 1
 [node name="lamp_post" parent="Lamp Posts" unique_id=121603762 instance=ExtResource("16_e3l1w")]
 position = Vector2(6254, -744)
 
+[node name="PointLight2D" type="PointLight2D" parent="Lamp Posts/lamp_post" unique_id=354496213]
+position = Vector2(0, -9)
+shadow_enabled = true
+shadow_filter = 2
+texture = SubResource("GradientTexture2D_005ff")
+texture_scale = 5.0
+
 [node name="lamp_post2" parent="Lamp Posts" unique_id=1883747285 instance=ExtResource("16_e3l1w")]
 position = Vector2(6137, -744)
+
+[node name="PointLight2D2" type="PointLight2D" parent="Lamp Posts/lamp_post2" unique_id=2006758801]
+position = Vector2(0, -9)
+shadow_enabled = true
+shadow_filter = 2
+texture = SubResource("GradientTexture2D_005ff")
+texture_scale = 5.0
 
 [node name="lamp_post3" parent="Lamp Posts" unique_id=1325704315 instance=ExtResource("16_e3l1w")]
 position = Vector2(5658, -744)
 
-[node name="lamp_post4" parent="Lamp Posts" unique_id=674344703 instance=ExtResource("16_e3l1w")]
-position = Vector2(5387, -744)
+[node name="PointLight2D2" type="PointLight2D" parent="Lamp Posts/lamp_post3" unique_id=1196602516]
+position = Vector2(0, -9)
+shadow_enabled = true
+shadow_filter = 2
+texture = SubResource("GradientTexture2D_005ff")
+texture_scale = 5.0
 
-[node name="lamp_post5" parent="Lamp Posts" unique_id=1184674108 instance=ExtResource("16_e3l1w")]
-position = Vector2(4811, -744)
+[node name="Control - Touch Controls" type="Control" parent="." unique_id=450466303]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="lamp_post6" parent="Lamp Posts" unique_id=1545132083 instance=ExtResource("16_e3l1w")]
-position = Vector2(3186, -712)
+[node name="TouchControls" parent="Control - Touch Controls" unique_id=847505453 instance=ExtResource("17_rnrph")]
 
-[node name="lamp_post7" parent="Lamp Posts" unique_id=1471793756 instance=ExtResource("16_e3l1w")]
-position = Vector2(1674, -216)
-
-[node name="lamp_post8" parent="Lamp Posts" unique_id=2000620456 instance=ExtResource("16_e3l1w")]
-position = Vector2(1216, 152)
-
-[node name="lamp_post9" parent="Lamp Posts" unique_id=1240852924 instance=ExtResource("16_e3l1w")]
-position = Vector2(1460, 56)
-
-[node name="lamp_post10" parent="Lamp Posts" unique_id=832989481 instance=ExtResource("16_e3l1w")]
-position = Vector2(868, 152)
-
-[node name="lamp_post11" parent="Lamp Posts" unique_id=191485729 instance=ExtResource("16_e3l1w")]
-position = Vector2(642, 152)
-
-[node name="lamp_post12" parent="Lamp Posts" unique_id=51015053 instance=ExtResource("16_e3l1w")]
-position = Vector2(377, 152)
-
-[node name="lamp_post13" parent="Lamp Posts" unique_id=570446849 instance=ExtResource("16_e3l1w")]
-position = Vector2(208, 184)
-
-[node name="lamp_post14" parent="Lamp Posts" unique_id=1289438627 instance=ExtResource("16_e3l1w")]
-position = Vector2(-98, 184)
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1069462270]
+color = Color(0.18717614, 0.18717614, 0.18717614, 1)
 
 [connection signal="body_entered" from="player/Create_Detector" to="." method="_on_create_detector_body_entered"]
 [connection signal="body_exited" from="player/Create_Detector" to="." method="_on_create_detector_body_exited"]
