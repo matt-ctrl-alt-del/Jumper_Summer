@@ -38,9 +38,11 @@ color = Color(0, 0.69803923, 0.7882353, 1)
 vertical = true
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=927176751]
+process_mode = 3
 script = ExtResource("1_k0w1u")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=903121992]
+process_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -56,12 +58,13 @@ mouse_filter = 2
 color = Color(0.2627451, 0.2627451, 0.2627451, 0.6862745)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1964445140]
+process_mode = 3
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_top = -59.0
-offset_right = 189.0
-offset_bottom = 59.0
+offset_top = -120.0
+offset_right = 214.0
+offset_bottom = 120.0
 grow_vertical = 2
 mouse_filter = 2
 
@@ -81,7 +84,23 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxLine_sjs17")
 text = "Resume"
 alignment = 0
 
-[node name="Restart" type="Button" parent="VBoxContainer" unique_id=99104640]
+[node name="Respawn" type="Button" parent="VBoxContainer" unique_id=1285523277]
+process_mode = 3
+z_index = 5
+layout_mode = 2
+theme_override_colors/font_color = Color(0.49411765, 0.76862746, 0.75686276, 1)
+theme_override_colors/font_hover_color = Color(0, 0.69803923, 0.7882353, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0.69803923, 0.7882353, 1)
+theme_override_fonts/font = ExtResource("2_1och7")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bpi0q")
+theme_override_styles/pressed = SubResource("StyleBoxLine_vmyb1")
+theme_override_styles/hover = SubResource("StyleBoxLine_myy0f")
+theme_override_styles/hover_pressed = SubResource("StyleBoxLine_sjs17")
+text = "Respawn"
+alignment = 0
+
+[node name="Reset Level" type="Button" parent="VBoxContainer" unique_id=99104640]
 process_mode = 3
 z_index = 5
 layout_mode = 2
@@ -115,5 +134,6 @@ text = "Quit"
 alignment = 0
 
 [connection signal="pressed" from="VBoxContainer/Resume" to="." method="_on_resume_pressed"]
-[connection signal="pressed" from="VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="VBoxContainer/Respawn" to="." method="_on_respawn_pressed"]
+[connection signal="pressed" from="VBoxContainer/Reset Level" to="." method="_on_reset_level_pressed"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

@@ -21,5 +21,11 @@ func _on_resume_pressed() -> void:
 func _on_quit_pressed() -> void:
 	get_tree().quit()
 
-func _on_restart_pressed() -> void:
+func _on_reset_level_pressed() -> void:
 	get_tree().reload_current_scene()
+	
+func _on_respawn_pressed() -> void:
+	get_tree().paused = true
+	$"../../player".global_position = Vector2(36.0, 77.0)
+	visible = false
+	get_tree().paused = false

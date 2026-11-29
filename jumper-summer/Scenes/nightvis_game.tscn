@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cjnqh4pgsic8e"]
+
+[ext_resource type="PackedScene" uid="uid://db68boeipcagv" path="res://Scenes/player.tscn" id="1_bluct"]
+[ext_resource type="PackedScene" uid="uid://m0xnwfpi6ba" path="res://Scenes/map_night.tscn" id="2_fgbck"]
+
+[sub_resource type="Gradient" id="Gradient_r3k31"]
+offsets = PackedFloat32Array(0.10843374, 0.6506024)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_662ny"]
+gradient = SubResource("Gradient_r3k31")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6453x"]
+gradient = SubResource("Gradient_r3k31")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="nightvis_game" type="Node2D" unique_id=184492553]
+
+[node name="Light" type="Node2D" parent="." unique_id=1355472231]
+
+[node name="Test" type="PointLight2D" parent="Light" unique_id=1702084567]
+position = Vector2(166, 197)
+texture = SubResource("GradientTexture2D_662ny")
+
+[node name="player" parent="." unique_id=789829972 instance=ExtResource("1_bluct")]
+z_index = 100
+position = Vector2(2545, -711)
+
+[node name="Player_light" type="PointLight2D" parent="player" unique_id=389950417]
+shadow_enabled = true
+shadow_color = Color(0.22352941, 1, 0.27450982, 1)
+shadow_filter = 2
+texture = SubResource("GradientTexture2D_6453x")
+texture_scale = 6.0
+
+[node name="map_night" parent="." unique_id=875968759 instance=ExtResource("2_fgbck")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1585261521]
+
+[node name="Darken_Background" type="CanvasModulate" parent="." unique_id=817939226]
+z_index = 5
+color = Color(0.22352941, 1, 0.27450982, 1)

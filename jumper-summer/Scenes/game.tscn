@@ -167,13 +167,14 @@ position = Vector2(0, 10.5)
 shape = SubResource("RectangleShape2D_662ny")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=727159456]
+process_mode = 3
 
 [node name="Fade_transition" parent="CanvasLayer" unique_id=1398480478 instance=ExtResource("2_wrm1d")]
 
 [node name="Water_transition" parent="CanvasLayer" unique_id=7010909 instance=ExtResource("3_3dryh")]
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=927176751 instance=ExtResource("5_v158k")]
-visible = false
+layer = 5
 
 [node name="Tracker" parent="CanvasLayer" unique_id=302641040 instance=ExtResource("6_rku1e")]
 
