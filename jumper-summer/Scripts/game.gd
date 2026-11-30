@@ -35,6 +35,7 @@ func _on_flag_1_body_entered(body: Node2D) -> void:
 	if body.name == "player" and $CanvasLayer/Tracker/HBoxContainer/Flag1.modulate.a < 1.00:
 		$CanvasLayer/Tracker/HBoxContainer/Flag1.modulate.a = 1.00
 		$Flags/Flag1/Ding.playing = true
+		$Flags/Flag1/WaypointMarker.hide()
 		flag_checkpoints += 1
 		open_door1()
 
@@ -52,6 +53,7 @@ func _on_flag_2_body_entered(body: Node2D) -> void:
 	if body.name == "player" and $CanvasLayer/Tracker/HBoxContainer/Flag2.modulate.a < 1.00:
 		$CanvasLayer/Tracker/HBoxContainer/Flag2.modulate.a = 1.00
 		$Flags/Flag2/Ding.playing = true
+		$Flags/Flag2/WaypointMarker.hide()
 		flag_checkpoints += 1
 		open_door1()
 
@@ -59,6 +61,7 @@ func _on_flag_3_body_entered(body: Node2D) -> void:
 	if body.name == "player" and $CanvasLayer/Tracker/HBoxContainer/Flag3.modulate.a < 1.00:
 		$CanvasLayer/Tracker/HBoxContainer/Flag3.modulate.a = 1.00
 		$Flags/Flag3/Ding.playing = true
+		$Flags/Flag3/WaypointMarker.hide()
 		flag_checkpoints += 1
 		open_door1()
 
@@ -66,6 +69,7 @@ func _on_flag_4_body_entered(body: Node2D) -> void:
 	if body.name == "player" and $CanvasLayer/Tracker/HBoxContainer/Flag4.modulate.a < 1.00:
 		$CanvasLayer/Tracker/HBoxContainer/Flag4.modulate.a = 1.00
 		$Flags/Flag4/Ding.playing = true
+		$Flags/Flag4/WaypointMarker.hide()
 		flag_checkpoints += 1
 		open_door1()
 

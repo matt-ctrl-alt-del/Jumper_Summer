@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://ca677dodlgavy" path="res://Scenes/tent.tscn" id="15_tedi4"]
 [ext_resource type="PackedScene" uid="uid://c0n4fus3rvjwm" path="res://Scenes/lamp_post.tscn" id="16_e3l1w"]
 [ext_resource type="PackedScene" uid="uid://cqe7rna05u04q" path="res://Scenes/touch_controls.tscn" id="17_rnrph"]
+[ext_resource type="PackedScene" uid="uid://dwsuv26cpfhuv" path="res://Scenes/pressure_plate.tscn" id="18_pba76"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_662ny"]
 size = Vector2(6, 11)
@@ -136,7 +137,7 @@ size = Vector2(20, 42)
 
 [sub_resource type="Gradient" id="Gradient_1l0tm"]
 offsets = PackedFloat32Array(0.5672269, 1)
-colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+colors = PackedColorArray(1, 1, 0.6666667, 1, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_005ff"]
 gradient = SubResource("Gradient_1l0tm")
@@ -155,8 +156,25 @@ angle_max = 90.000015
 gravity = Vector3(0, -50, 0)
 color_ramp = SubResource("GradientTexture1D_005ff")
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rnrph"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(10, 1, 1)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+angle_min = 1.0728835e-05
+angle_max = 90.000015
+gravity = Vector3(0, -50, 0)
+color_ramp = SubResource("GradientTexture1D_005ff")
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hui80"]
 size = Vector2(240, 358)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rnrph"]
+size = Vector2(88, 126)
 
 [sub_resource type="Animation" id="Animation_nb51f"]
 length = 0.001
@@ -215,12 +233,34 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n5dtg"]
 size = Vector2(139, 78)
 
+[sub_resource type="Gradient" id="Gradient_pba76"]
+offsets = PackedFloat32Array(0.5327869, 0.7704918)
+colors = PackedColorArray(1, 1, 0.9098039, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hui80"]
+gradient = SubResource("Gradient_pba76")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_005ff"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0, -20, 0)
+emission_shape_scale = Vector3(8, 1, 1)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+angle_min = 1.0728835e-05
+angle_max = 180.00002
+gravity = Vector3(0, 50, 0)
+color_ramp = SubResource("GradientTexture1D_hui80")
+
 [node name="game_night" type="Node2D" unique_id=1126370356]
 script = ExtResource("1_e3l1w")
 
 [node name="player" parent="." unique_id=789829972 instance=ExtResource("2_e3l1w")]
 z_index = 10
-position = Vector2(6175, -747)
+position = Vector2(7052, -879)
 scale = Vector2(0.8, 0.8)
 collision_layer = 7
 
@@ -551,7 +591,58 @@ shape = SubResource("RectangleShape2D_005ff")
 randomness = 1.0
 process_material = SubResource("ParticleProcessMaterial_662ny")
 
+[node name="Night_Fans" type="Node2D" parent="Fans" unique_id=1674193618]
+
+[node name="WindArea20" parent="Fans/Night_Fans" unique_id=1605452602 instance=ExtResource("8_3hun1")]
+position = Vector2(6679, -728)
+speed = Vector2(0, -80)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Fans/Night_Fans/WindArea20" unique_id=981616142]
+sprite_frames = SubResource("SpriteFrames_662ny")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fans/Night_Fans/WindArea20" unique_id=1844266173]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_005ff")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Fans/Night_Fans/WindArea20" unique_id=952190293]
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_rnrph")
+
+[node name="WindArea21" parent="Fans/Night_Fans" unique_id=717115322 instance=ExtResource("8_3hun1")]
+position = Vector2(7171, -824)
+speed = Vector2(0, -120)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Fans/Night_Fans/WindArea21" unique_id=1985132606]
+sprite_frames = SubResource("SpriteFrames_662ny")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fans/Night_Fans/WindArea21" unique_id=905416405]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_005ff")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Fans/Night_Fans/WindArea21" unique_id=131211148]
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_rnrph")
+
+[node name="WindArea22" parent="Fans/Night_Fans" unique_id=2123403992 instance=ExtResource("8_3hun1")]
+position = Vector2(7354, -1032)
+speed = Vector2(0, -120)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Fans/Night_Fans/WindArea22" unique_id=905000141]
+sprite_frames = SubResource("SpriteFrames_662ny")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fans/Night_Fans/WindArea22" unique_id=460072518]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_005ff")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Fans/Night_Fans/WindArea22" unique_id=1177845601]
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_rnrph")
+
 [node name="Crates" type="Node2D" parent="." unique_id=87386635]
+z_index = 5
 
 [node name="Crate" parent="Crates" unique_id=1344490503 groups=["Crate"] instance=ExtResource("10_r2uej")]
 position = Vector2(1211, 148)
@@ -568,12 +659,25 @@ position = Vector2(1733, -225)
 [node name="Crate5" parent="Crates" unique_id=1158899420 groups=["Crate"] instance=ExtResource("10_r2uej")]
 position = Vector2(2207, -351)
 
+[node name="Night_Crates" type="Node2D" parent="Crates" unique_id=1519172414]
+
+[node name="Crate6" parent="Crates/Night_Crates" unique_id=1113064600 groups=["Crate"] instance=ExtResource("10_r2uej")]
+position = Vector2(7308, -959)
+
+[node name="Crate7" parent="Crates/Night_Crates" unique_id=711541675 groups=["Crate"] instance=ExtResource("10_r2uej")]
+position = Vector2(7623, -1055)
+
+[node name="Crate8" parent="Crates/Night_Crates" unique_id=1517996597 groups=["Crate"] instance=ExtResource("10_r2uej")]
+position = Vector2(9340, -1566)
+
 [node name="Flags" type="Node2D" parent="." unique_id=451615361]
+z_index = 5
 
 [node name="Flag1" parent="Flags" unique_id=1652548891 instance=ExtResource("11_vchrb")]
 position = Vector2(1377, 35)
 
 [node name="WaypointMarker" parent="Flags/Flag1" unique_id=1013377616 instance=ExtResource("12_o0nwk")]
+z_index = 100
 on_screen_offset = Vector2(0.5, -50)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Flags/Flag1" unique_id=293824411]
@@ -584,6 +688,7 @@ shape = SubResource("RectangleShape2D_hui80")
 position = Vector2(2557, -728)
 
 [node name="WaypointMarker" parent="Flags/Flag2" unique_id=831918541 instance=ExtResource("12_o0nwk")]
+z_index = 100
 on_screen_offset = Vector2(0.5, -50)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Flags/Flag2" unique_id=1115532744]
@@ -594,6 +699,7 @@ shape = SubResource("RectangleShape2D_hui80")
 position = Vector2(3257, -727)
 
 [node name="WaypointMarker" parent="Flags/Flag3" unique_id=1103422576 instance=ExtResource("12_o0nwk")]
+z_index = 100
 on_screen_offset = Vector2(0.5, -50)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Flags/Flag3" unique_id=1451514561]
@@ -604,11 +710,40 @@ shape = SubResource("RectangleShape2D_hui80")
 position = Vector2(5227, -757)
 
 [node name="WaypointMarker" parent="Flags/Flag4" unique_id=961122430 instance=ExtResource("12_o0nwk")]
+z_index = 100
 on_screen_offset = Vector2(0.5, -50)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Flags/Flag4" unique_id=1539237125]
 position = Vector2(57, -127)
 shape = SubResource("RectangleShape2D_hui80")
+
+[node name="NightFlags" type="Node2D" parent="Flags" unique_id=1803578802]
+
+[node name="Flag5" parent="Flags/NightFlags" unique_id=411047328 instance=ExtResource("11_vchrb")]
+position = Vector2(7926, -1069)
+collision_layer = 4
+collision_mask = 4
+
+[node name="WaypointMarker" parent="Flags/NightFlags/Flag5" unique_id=1453540020 instance=ExtResource("12_o0nwk")]
+z_index = 100
+on_screen_offset = Vector2(0.5, -50)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Flags/NightFlags/Flag5" unique_id=924466689]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_rnrph")
+
+[node name="Flag6" parent="Flags/NightFlags" unique_id=2125537998 instance=ExtResource("11_vchrb")]
+position = Vector2(9515, -1579)
+collision_layer = 4
+collision_mask = 4
+
+[node name="WaypointMarker" parent="Flags/NightFlags/Flag6" unique_id=1505339603 instance=ExtResource("12_o0nwk")]
+z_index = 100
+on_screen_offset = Vector2(0.5, -50)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Flags/NightFlags/Flag6" unique_id=927566129]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_rnrph")
 
 [node name="Audio" type="Node" parent="." unique_id=875530759]
 
@@ -631,6 +766,16 @@ position = Vector2(5763, -789)
 position = Vector2(22.5, 29)
 shape = SubResource("RectangleShape2D_n5dtg")
 
+[node name="NightDoors" type="Node2D" parent="Doors" unique_id=1803987044]
+
+[node name="Door2" parent="Doors/NightDoors" unique_id=232373465 instance=ExtResource("14_btjyi")]
+position = Vector2(8784, -1127)
+scale = Vector2(0.55, 0.55)
+
+[node name="Door3" parent="Doors/NightDoors" unique_id=1562008317 instance=ExtResource("14_btjyi")]
+position = Vector2(9666.999, -1575)
+scale = Vector2(0.55, 0.55)
+
 [node name="Tent" type="Node2D" parent="." unique_id=1669204856]
 z_index = 1
 
@@ -651,6 +796,11 @@ shadow_filter = 2
 texture = SubResource("GradientTexture2D_005ff")
 texture_scale = 5.0
 
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Lamp Posts/lamp_post" unique_id=1548868213]
+amount = 4
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_005ff")
+
 [node name="lamp_post2" parent="Lamp Posts" unique_id=1883747285 instance=ExtResource("16_e3l1w")]
 position = Vector2(6137, -744)
 
@@ -660,6 +810,11 @@ shadow_enabled = true
 shadow_filter = 2
 texture = SubResource("GradientTexture2D_005ff")
 texture_scale = 5.0
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Lamp Posts/lamp_post2" unique_id=1130656630]
+amount = 4
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_005ff")
 
 [node name="lamp_post3" parent="Lamp Posts" unique_id=1325704315 instance=ExtResource("16_e3l1w")]
 position = Vector2(5658, -744)
@@ -671,6 +826,131 @@ shadow_filter = 2
 texture = SubResource("GradientTexture2D_005ff")
 texture_scale = 5.0
 
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Lamp Posts/lamp_post3" unique_id=1167528862]
+amount = 4
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_005ff")
+
+[node name="lamp_post4" parent="Lamp Posts" unique_id=854759263 instance=ExtResource("16_e3l1w")]
+position = Vector2(7078, -840)
+
+[node name="PointLight2D2" type="PointLight2D" parent="Lamp Posts/lamp_post4" unique_id=311436065]
+position = Vector2(0, -9)
+shadow_enabled = true
+shadow_filter = 2
+texture = SubResource("GradientTexture2D_005ff")
+texture_scale = 5.0
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Lamp Posts/lamp_post4" unique_id=27409108]
+amount = 4
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_005ff")
+
+[node name="lamp_post5" parent="Lamp Posts" unique_id=1659258825 instance=ExtResource("16_e3l1w")]
+position = Vector2(6617, -744)
+
+[node name="PointLight2D2" type="PointLight2D" parent="Lamp Posts/lamp_post5" unique_id=719787195]
+position = Vector2(0, -9)
+shadow_enabled = true
+shadow_filter = 2
+texture = SubResource("GradientTexture2D_005ff")
+texture_scale = 5.0
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Lamp Posts/lamp_post5" unique_id=704388828]
+amount = 4
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_005ff")
+
+[node name="lamp_post6" parent="Lamp Posts" unique_id=298676801 instance=ExtResource("16_e3l1w")]
+position = Vector2(7685, -1048)
+
+[node name="PointLight2D2" type="PointLight2D" parent="Lamp Posts/lamp_post6" unique_id=1554848129]
+position = Vector2(0, -9)
+shadow_enabled = true
+shadow_filter = 2
+texture = SubResource("GradientTexture2D_005ff")
+texture_scale = 5.0
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Lamp Posts/lamp_post6" unique_id=814284392]
+amount = 4
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_005ff")
+
+[node name="lamp_post7" parent="Lamp Posts" unique_id=2110430295 instance=ExtResource("16_e3l1w")]
+position = Vector2(7963, -1048)
+
+[node name="PointLight2D2" type="PointLight2D" parent="Lamp Posts/lamp_post7" unique_id=905480355]
+position = Vector2(0, -9)
+shadow_enabled = true
+shadow_filter = 2
+texture = SubResource("GradientTexture2D_005ff")
+texture_scale = 5.0
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Lamp Posts/lamp_post7" unique_id=444216855]
+amount = 4
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_005ff")
+
+[node name="lamp_post8" parent="Lamp Posts" unique_id=1856061951 instance=ExtResource("16_e3l1w")]
+position = Vector2(8546, -1224)
+
+[node name="PointLight2D2" type="PointLight2D" parent="Lamp Posts/lamp_post8" unique_id=868149124]
+position = Vector2(0, -9)
+shadow_enabled = true
+shadow_filter = 2
+texture = SubResource("GradientTexture2D_005ff")
+texture_scale = 5.0
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Lamp Posts/lamp_post8" unique_id=1377354427]
+amount = 4
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_005ff")
+
+[node name="lamp_post9" parent="Lamp Posts" unique_id=743720621 instance=ExtResource("16_e3l1w")]
+position = Vector2(8731, -1112)
+
+[node name="PointLight2D2" type="PointLight2D" parent="Lamp Posts/lamp_post9" unique_id=1241462464]
+position = Vector2(0, -9)
+shadow_enabled = true
+shadow_filter = 2
+texture = SubResource("GradientTexture2D_005ff")
+texture_scale = 5.0
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Lamp Posts/lamp_post9" unique_id=600583285]
+amount = 4
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_005ff")
+
+[node name="lamp_post10" parent="Lamp Posts" unique_id=2122111830 instance=ExtResource("16_e3l1w")]
+position = Vector2(9304, -1560)
+
+[node name="PointLight2D2" type="PointLight2D" parent="Lamp Posts/lamp_post10" unique_id=948688945]
+position = Vector2(0, -9)
+shadow_enabled = true
+shadow_filter = 2
+texture = SubResource("GradientTexture2D_005ff")
+texture_scale = 5.0
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Lamp Posts/lamp_post10" unique_id=219625121]
+amount = 4
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_005ff")
+
+[node name="lamp_post11" parent="Lamp Posts" unique_id=2061501513 instance=ExtResource("16_e3l1w")]
+position = Vector2(9604, -1560)
+
+[node name="PointLight2D2" type="PointLight2D" parent="Lamp Posts/lamp_post11" unique_id=558549055]
+position = Vector2(0, -9)
+shadow_enabled = true
+shadow_filter = 2
+texture = SubResource("GradientTexture2D_005ff")
+texture_scale = 5.0
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Lamp Posts/lamp_post11" unique_id=1925352808]
+amount = 4
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_005ff")
+
 [node name="Control - Touch Controls" type="Control" parent="." unique_id=450466303]
 layout_mode = 3
 anchors_preset = 0
@@ -681,6 +961,14 @@ offset_bottom = 40.0
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1069462270]
 color = Color(0.18717614, 0.18717614, 0.18717614, 1)
+
+[node name="Pressure Plates" type="Node2D" parent="." unique_id=1102862659]
+
+[node name="pressure_plate1" parent="Pressure Plates" unique_id=677490667 instance=ExtResource("18_pba76")]
+position = Vector2(8464, -1100)
+
+[node name="pressure_plate2" parent="Pressure Plates" unique_id=317703 instance=ExtResource("18_pba76")]
+position = Vector2(8810, -1644)
 
 [connection signal="body_entered" from="player/Create_Detector" to="." method="_on_create_detector_body_entered"]
 [connection signal="body_exited" from="player/Create_Detector" to="." method="_on_create_detector_body_exited"]
@@ -696,5 +984,7 @@ color = Color(0.18717614, 0.18717614, 0.18717614, 1)
 [connection signal="body_entered" from="Flags/Flag2" to="." method="_on_flag_2_body_entered"]
 [connection signal="body_entered" from="Flags/Flag3" to="." method="_on_flag_3_body_entered"]
 [connection signal="body_entered" from="Flags/Flag4" to="." method="_on_flag_4_body_entered"]
+[connection signal="body_entered" from="Flags/NightFlags/Flag5" to="." method="_on_flag_5_body_entered"]
+[connection signal="body_entered" from="Flags/NightFlags/Flag6" to="." method="_on_flag_5_body_entered"]
 [connection signal="body_entered" from="Doors/CloseDoorDetector" to="." method="_on_close_door_detector_body_entered"]
 [connection signal="body_entered" from="Tent/tent" to="." method="_on_tent_body_entered"]

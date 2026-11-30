@@ -15,7 +15,7 @@ texture_pressed = ExtResource("1_s3nib")
 action = "move_left"
 
 [node name="Right" type="TouchScreenButton" parent="." unique_id=828573559]
-position = Vector2(283, 500)
+position = Vector2(230, 500)
 scale = Vector2(1.25, 1.25)
 texture_normal = ExtResource("2_qpyqi")
 texture_pressed = ExtResource("2_qpyqi")

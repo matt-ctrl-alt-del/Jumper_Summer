@@ -214,7 +214,7 @@ script = ExtResource("1_qxrlw")
 
 [node name="player" parent="." unique_id=789829972 instance=ExtResource("5_i6g32")]
 z_index = 10
-position = Vector2(5860.9995, -976.9999)
+position = Vector2(2347.9998, -547.99994)
 scale = Vector2(0.8, 0.8)
 collision_layer = 7
 
@@ -370,8 +370,8 @@ randomness = 1.0
 process_material = SubResource("ParticleProcessMaterial_662ny")
 
 [node name="WindArea4" parent="Fans" unique_id=707011668 instance=ExtResource("6_1l0tm")]
-position = Vector2(2116, -488)
-speed = Vector2(0, -180)
+position = Vector2(2122, -488)
+speed = Vector2(0, -70)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Fans/WindArea4" unique_id=1043767640]
 sprite_frames = SubResource("SpriteFrames_662ny")
