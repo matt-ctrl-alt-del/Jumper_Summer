@@ -1,6 +1,5 @@
 extends CanvasLayer
 
-
 func _ready() -> void:
 	visible = false
 	get_tree().paused = false 

@@ -13,3 +13,6 @@ texture = ExtResource("1_2jy8h")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=230610803]
 z_index = 1
 shape = SubResource("ConvexPolygonShape2D_2u5hx")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1917112116]
+zoom = Vector2(3, 3)

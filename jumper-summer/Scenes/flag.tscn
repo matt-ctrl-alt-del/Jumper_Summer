@@ -48,3 +48,6 @@ autoplay = "default"
 
 [node name="Ding" type="AudioStreamPlayer" parent="." unique_id=961787584]
 stream = ExtResource("2_vie08")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1970065807]
+zoom = Vector2(3, 3)
