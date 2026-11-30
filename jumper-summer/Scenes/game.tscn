@@ -214,7 +214,7 @@ script = ExtResource("1_qxrlw")
 
 [node name="player" parent="." unique_id=789829972 instance=ExtResource("5_i6g32")]
 z_index = 10
-position = Vector2(2347.9998, -547.99994)
+position = Vector2(-244.99998, 129)
 scale = Vector2(0.8, 0.8)
 collision_layer = 7
 

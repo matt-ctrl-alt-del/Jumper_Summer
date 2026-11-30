@@ -112,7 +112,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		$player/Camera2D.zoom = Vector2.ONE * 0.75
 		await get_tree().create_timer(0.60).timeout
 		$player/Camera2D.zoom = Vector2.ONE * 0.60
-																		   
+  
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if body.name == "player":
 		$player/Camera2D.zoom = Vector2.ONE * 0.75
@@ -136,6 +136,7 @@ func open_door1():
 		$Flags/Flag4/WaypointMarker.hide()
 		$CanvasLayer/Tracker.hide()
 		$Doors/Door1/Camera2D.screen_shake(15,8.0)
+		$Doors/Door1/Camera2D.position = Vector2(0, -100)
 		await get_tree().create_timer(0.5).timeout
 		$Doors/Door1/Camera2D.make_current()
 		$Doors/Door1/AnimationPlayer.play("open_door")
@@ -156,6 +157,7 @@ func _on_close_door_detector_body_entered(body: Node2D) -> void:
 		$Flags/Flag3/WaypointMarker.hide()
 		$Flags/Flag4/WaypointMarker.hide()
 		$CanvasLayer/Tracker.hide()
+		$Doors/Door1/Camera2D.position = Vector2(0, -100)
 		$Doors/Door1/Camera2D.screen_shake(15,8.0)
 		await get_tree().create_timer(0.5).timeout
 		$Doors/Door1/Camera2D.make_current()

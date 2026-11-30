@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://bv61qsewghmhh"]
 
 [ext_resource type="Script" uid="uid://dwbmk8ag6gvjv" path="res://Scripts/game_night.gd" id="1_e3l1w"]
-[ext_resource type="PackedScene" uid="uid://db68boeipcagv" path="res://Scenes/player.tscn" id="2_e3l1w"]
+[ext_resource type="PackedScene" uid="uid://ck7tumxwor11l" path="res://Scenes/player_night.tscn" id="2_6qiwv"]
 [ext_resource type="PackedScene" uid="uid://5f5kcyydua6c" path="res://Scenes/map_night.tscn" id="3_e3l1w"]
 [ext_resource type="PackedScene" uid="uid://b38fu7ldixv1d" path="res://Scenes/fade_transition.tscn" id="3_rnrph"]
 [ext_resource type="PackedScene" uid="uid://dap7kj6j0wtge" path="res://Scenes/water_transition.tscn" id="4_pba76"]
 [ext_resource type="PackedScene" uid="uid://cb6o0iqrpk111" path="res://Scenes/tracker.tscn" id="6_uvbu0"]
 [ext_resource type="PackedScene" uid="uid://blmvu7x0hhb6b" path="res://Scenes/pause_menu_night.tscn" id="7_pba76"]
 [ext_resource type="PackedScene" uid="uid://cp6gtr6lf4wab" path="res://Scenes/wind_area.tscn" id="8_3hun1"]
+[ext_resource type="FontFile" uid="uid://bjxngvt11uyfx" path="res://resources/Font/carta_bianca/CartaBianca-Regular_PERSONAL_USE_ONLY.otf" id="8_6qiwv"]
 [ext_resource type="Texture2D" uid="uid://y8tsvrcuulsr" path="res://Sprites/fan.png" id="9_q5ntd"]
 [ext_resource type="PackedScene" uid="uid://dr6aiafs7ucm6" path="res://Scenes/crate.tscn" id="10_r2uej"]
 [ext_resource type="PackedScene" uid="uid://dgga0x8ltpcuh" path="res://Scenes/flag.tscn" id="11_vchrb"]
@@ -22,14 +23,88 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_662ny"]
 size = Vector2(6, 11)
 
-[sub_resource type="Gradient" id="Gradient_rnrph"]
+[sub_resource type="Gradient" id="Gradient_6qiwv"]
 offsets = PackedFloat32Array(0.30120483, 0.70481926)
 colors = PackedColorArray(0.9607843, 0.92941177, 0.7294118, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_005ff"]
-gradient = SubResource("Gradient_rnrph")
+gradient = SubResource("Gradient_6qiwv")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Animation" id="Animation_o0nwk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_570xb"]
+resource_name = "typewriter"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_btjyi"]
+_data = {
+&"RESET": SubResource("Animation_o0nwk"),
+&"typewriter": SubResource("Animation_570xb")
+}
+
+[sub_resource type="Animation" id="Animation_r2uej"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_vchrb"]
+resource_name = "typewriter"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_o0nwk"]
+_data = {
+&"RESET": SubResource("Animation_r2uej"),
+&"typewriter": SubResource("Animation_vchrb")
+}
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_662ny"]
 
@@ -53,6 +128,12 @@ size = Vector2(267, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rfjv2"]
 size = Vector2(1255, 690)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5rfmp"]
+size = Vector2(206, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yvj6c"]
+size = Vector2(282, 38)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h4fw4"]
 atlas = ExtResource("9_q5ntd")
@@ -172,6 +253,9 @@ color_ramp = SubResource("GradientTexture1D_005ff")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hui80"]
 size = Vector2(240, 358)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3hun1"]
+size = Vector2(154, 175)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rnrph"]
 size = Vector2(550, 126)
@@ -378,28 +462,29 @@ size = Vector2(27, 3.75)
 [node name="game_night" type="Node2D" unique_id=1126370356]
 script = ExtResource("1_e3l1w")
 
-[node name="player" parent="." unique_id=789829972 instance=ExtResource("2_e3l1w")]
-z_index = 10
-position = Vector2(6175, -751)
+[node name="player_night" parent="." unique_id=30084730 instance=ExtResource("2_6qiwv")]
+z_index = 3
+position = Vector2(6185, -738)
 scale = Vector2(0.8, 0.8)
 collision_layer = 7
+collision_mask = 5
 
-[node name="Create_Detector" type="Area2D" parent="player" unique_id=1946503375]
+[node name="Create_Detector" type="Area2D" parent="player_night" unique_id=125141458]
 collision_layer = 3
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="player/Create_Detector" unique_id=1407733334]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player_night/Create_Detector" unique_id=741204970]
 position = Vector2(0, 10.5)
 shape = SubResource("RectangleShape2D_662ny")
 
-[node name="PointLight2D" type="PointLight2D" parent="player" unique_id=1256860475]
+[node name="PointLight2D" type="PointLight2D" parent="player_night" unique_id=844580600]
 position = Vector2(0, -9)
 shadow_enabled = true
 shadow_filter = 2
 texture = SubResource("GradientTexture2D_005ff")
 texture_scale = 2.0
 
-[node name="map_nightvis" parent="." unique_id=875968759 instance=ExtResource("3_e3l1w")]
+[node name="map_night" parent="." unique_id=875968759 instance=ExtResource("3_e3l1w")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=727159456]
 process_mode = 3
@@ -413,6 +498,52 @@ z_index = 150
 [node name="Tracker" parent="CanvasLayer" unique_id=302641040 instance=ExtResource("6_uvbu0")]
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=927176751 instance=ExtResource("7_pba76")]
+
+[node name="Top_Text" type="RichTextLabel" parent="CanvasLayer" unique_id=694668577]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.75
+offset_right = 280.75
+offset_bottom = 54.0
+grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 20)
+theme_override_fonts/normal_font = ExtResource("8_6qiwv")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "You have reached the top of the world."
+horizontal_alignment = 1
+visible_characters = 0
+visible_characters_behavior = 1
+visible_ratio = 0.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Top_Text" unique_id=1258732658]
+libraries/ = SubResource("AnimationLibrary_btjyi")
+
+[node name="Bottom_Text" type="RichTextLabel" parent="CanvasLayer" unique_id=1165501566]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -409.5
+offset_top = -40.0
+offset_right = 409.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/normal_font = ExtResource("8_6qiwv")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "The End."
+horizontal_alignment = 1
+visible_characters = 0
+visible_characters_behavior = 1
+visible_ratio = 0.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Bottom_Text" unique_id=1140945088]
+libraries/ = SubResource("AnimationLibrary_o0nwk")
+autoplay = &"typewriter"
 
 [node name="Killzones" type="Node2D" parent="." unique_id=353347253]
 
@@ -484,6 +615,35 @@ position = Vector2(4098, -55)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzones/Killzone5" unique_id=778521786]
 position = Vector2(4, 294)
 shape = SubResource("RectangleShape2D_rfjv2")
+
+[node name="Night_Killzones" type="Node2D" parent="Killzones" unique_id=2011546429]
+
+[node name="NightKillzone1" type="Area2D" parent="Killzones/Night_Killzones" unique_id=365868659]
+position = Vector2(6777, 316)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzones/Night_Killzones/NightKillzone1" unique_id=1650444684]
+position = Vector2(15, 9)
+shape = SubResource("RectangleShape2D_5rfmp")
+
+[node name="NightKillzone2" type="Area2D" parent="Killzones/Night_Killzones" unique_id=2065038402]
+position = Vector2(7462, 319)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzones/Night_Killzones/NightKillzone2" unique_id=1580809636]
+position = Vector2(15, 9)
+shape = SubResource("RectangleShape2D_5rfmp")
+
+[node name="NightKillzone3" type="Area2D" parent="Killzones/Night_Killzones" unique_id=890112585]
+position = Vector2(8108, -417)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzones/Night_Killzones/NightKillzone3" unique_id=1044128990]
+position = Vector2(53, 9)
+shape = SubResource("RectangleShape2D_yvj6c")
 
 [node name="Fans" type="Node2D" parent="." unique_id=1291999874]
 process_mode = 3
@@ -746,7 +906,7 @@ process_material = SubResource("ParticleProcessMaterial_rnrph")
 
 [node name="WindArea22" parent="Fans/Night_Fans" unique_id=2123403992 instance=ExtResource("8_3hun1")]
 position = Vector2(7354, -1032)
-speed = Vector2(0, -120)
+speed = Vector2(0, -40)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Fans/Night_Fans/WindArea22" unique_id=905000141]
 sprite_frames = SubResource("SpriteFrames_662ny")
@@ -919,8 +1079,8 @@ z_index = 100
 on_screen_offset = Vector2(0.5, -50)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Flags/NightFlags/Flag5" unique_id=924466689]
-position = Vector2(0, -11)
-shape = SubResource("RectangleShape2D_rnrph")
+position = Vector2(10, -2.5)
+shape = SubResource("RectangleShape2D_3hun1")
 
 [node name="Flag6" parent="Flags/NightFlags" unique_id=2125537998 instance=ExtResource("11_vchrb")]
 position = Vector2(9515, -1579)
@@ -1298,8 +1458,8 @@ shape = SubResource("RectangleShape2D_pba76")
 [node name="pressure_plate7" parent="Pressure_Plates" unique_id=830591572 instance=ExtResource("18_pba76")]
 position = Vector2(9824, -1900)
 
-[connection signal="body_entered" from="player/Create_Detector" to="." method="_on_create_detector_body_entered"]
-[connection signal="body_exited" from="player/Create_Detector" to="." method="_on_create_detector_body_exited"]
+[connection signal="body_entered" from="player_night/Create_Detector" to="." method="_on_create_detector_body_entered"]
+[connection signal="body_exited" from="player_night/Create_Detector" to="." method="_on_create_detector_body_exited"]
 [connection signal="body_entered" from="Killzones/Fall_Killzone" to="." method="_on_fall_killzone_body_entered"]
 [connection signal="body_entered" from="Killzones/Water1Killzone" to="." method="_on_water_1_killzone_body_entered"]
 [connection signal="body_entered" from="Killzones/Water1Killzone2" to="." method="_on_water_1_killzone_2_body_entered"]
@@ -1308,6 +1468,9 @@ position = Vector2(9824, -1900)
 [connection signal="body_entered" from="Killzones/Water1Killzone5" to="." method="_on_water_1_killzone_5_body_entered"]
 [connection signal="body_entered" from="Killzones/Killzone4" to="." method="_on_killzone_4_body_entered"]
 [connection signal="body_entered" from="Killzones/Killzone5" to="." method="_on_killzone_5_body_entered"]
+[connection signal="body_entered" from="Killzones/Night_Killzones/NightKillzone1" to="." method="_on_night_killzone_1_body_entered"]
+[connection signal="body_entered" from="Killzones/Night_Killzones/NightKillzone2" to="." method="_on_night_killzone_1_body_entered"]
+[connection signal="body_entered" from="Killzones/Night_Killzones/NightKillzone3" to="." method="_on_night_killzone_1_body_entered"]
 [connection signal="body_entered" from="Flags/Flag1" to="." method="_on_flag_1_body_entered"]
 [connection signal="body_entered" from="Flags/Flag2" to="." method="_on_flag_2_body_entered"]
 [connection signal="body_entered" from="Flags/Flag3" to="." method="_on_flag_3_body_entered"]

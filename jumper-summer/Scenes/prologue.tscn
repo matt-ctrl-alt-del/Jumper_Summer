@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://duyijk7x4x103"]
+
+[ext_resource type="Script" uid="uid://bjyqcxiatfhad" path="res://Scripts/prologue.gd" id="1_u0vu3"]
+[ext_resource type="FontFile" uid="uid://bjxngvt11uyfx" path="res://resources/Font/carta_bianca/CartaBianca-Regular_PERSONAL_USE_ONLY.otf" id="2_bem4f"]
+[ext_resource type="Script" uid="uid://b1i7ixyl0a3xw" path="res://Scripts/prologue_label.gd" id="2_wl3ap"]
+[ext_resource type="PackedScene" uid="uid://dap7kj6j0wtge" path="res://Scenes/water_transition.tscn" id="3_bem4f"]
+
+[node name="Prologue" type="Control" unique_id=348145522]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u0vu3")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1962246048]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9607843, 0.92941177, 0.7294118, 1)
+
+[node name="Prologue_Label" type="Label" parent="." unique_id=478088672]
+z_index = 100
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(30, 30)
+theme_override_colors/font_color = Color(0.3882353, 0.60784316, 1, 1)
+theme_override_fonts/font = ExtResource("2_bem4f")
+theme_override_font_sizes/font_size = 40
+script = ExtResource("2_wl3ap")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1487659103]
+
+[node name="Water_transition" parent="CanvasLayer" unique_id=7010909 instance=ExtResource("3_bem4f")]

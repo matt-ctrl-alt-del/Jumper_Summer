@@ -8,28 +8,28 @@
 [node name="TouchControls" type="CanvasLayer" unique_id=847505453]
 
 [node name="Left" type="TouchScreenButton" parent="." unique_id=1081075131]
-position = Vector2(53, 500)
+position = Vector2(80, 500)
 scale = Vector2(1.25, 1.25)
 texture_normal = ExtResource("1_s3nib")
 texture_pressed = ExtResource("1_s3nib")
 action = "move_left"
 
 [node name="Right" type="TouchScreenButton" parent="." unique_id=828573559]
-position = Vector2(230, 500)
+position = Vector2(280, 500)
 scale = Vector2(1.25, 1.25)
 texture_normal = ExtResource("2_qpyqi")
 texture_pressed = ExtResource("2_qpyqi")
 action = "move_right"
 
 [node name="Jump" type="TouchScreenButton" parent="." unique_id=1098872183]
-position = Vector2(850, 500)
+position = Vector2(800, 500)
 scale = Vector2(1.25, 1.25)
 texture_normal = ExtResource("3_d52cv")
 texture_pressed = ExtResource("3_d52cv")
 action = "jump"
 
 [node name="Crouch" type="TouchScreenButton" parent="." unique_id=1645920950]
-position = Vector2(950, 505)
+position = Vector2(1000, 505)
 scale = Vector2(1.25, 1.25)
 texture_normal = ExtResource("4_qpyqi")
 texture_pressed = ExtResource("4_qpyqi")

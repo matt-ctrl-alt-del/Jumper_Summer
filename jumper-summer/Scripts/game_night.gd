@@ -7,6 +7,8 @@ var night_door3_entered := false
 
 func _ready() -> void:
 	get_tree().paused = false
+	$CanvasLayer/Top_Text.hide()
+	$CanvasLayer/Bottom_Text.hide()
 	$CanvasLayer/Fade_transition.hide()
 	$CanvasLayer/Tracker/HBoxContainer/Flag1.modulate.a = 0.25
 	$CanvasLayer/Tracker/HBoxContainer/Flag2.modulate.a = 0.25
@@ -44,7 +46,7 @@ func _on_area_2d_2_body_entered(body: Node2D) -> void:
 		await get_tree().create_timer(0.5).timeout
 		$Doors/NightDoors/Door2/Camera2D.make_current()
 		await get_tree().create_timer(4.0).timeout
-		$player/Camera2D.make_current()
+		$player_night/Camera2D.make_current()
 
 func _on_area_2d_3_body_entered(body: Node2D) -> void:
 	$Pressure_Plates/pressure_plate2/AnimatedSprite2D.play("stepped")
@@ -55,7 +57,7 @@ func _on_area_2d_3_body_entered(body: Node2D) -> void:
 		await get_tree().create_timer(0.5).timeout
 		$Doors/NightDoors/Door3/Camera2D.make_current()
 		await get_tree().create_timer(4.0).timeout
-		$player/Camera2D.make_current() 
+		$player_night/Camera2D.make_current() 
 
 func _on_flag_6_body_entered(body: Node2D) -> void:
 	$CanvasLayer/Tracker/HBoxContainer/Flag2.modulate.a = 1.0
@@ -78,7 +80,7 @@ func _on_area_2d_4_body_entered(body: Node2D) -> void:
 		await get_tree().create_timer(0.5).timeout
 		$Doors/NightDoors/Door4/Camera2D.make_current()
 		await get_tree().create_timer(4.0).timeout
-		$player/Camera2D.make_current() 
+		$player_night/Camera2D.make_current() 
 
 func _on_flag_8_body_entered(body: Node2D) -> void:
 	$CanvasLayer/Tracker/HBoxContainer/Flag4.modulate.a = 1.0
@@ -100,40 +102,48 @@ func _on_flag_8_body_entered(body: Node2D) -> void:
 		await $CanvasLayer/Water_transition/AnimatedSprite2D.animation_finished
 		$CanvasLayer/Water_transition.hide()
 		$Control_Touch_Controls/TouchControls.hide()
-		$Doors/NightDoors/Door4/Camera2D.position = Vector2(0, -100)
-		$Doors/NightDoors/Door4/Camera2D.zoom = Vector2.ONE
-		$Doors/NightDoors/Door4/Camera2D.make_current()
+		$CanvasLayer/Top_Text.show()
+		$CanvasLayer/Top_Text/AnimationPlayer.play("typewriter")
+		$player_night/Camera2D.zoom = Vector2.ONE
+		$player_night/Camera2D.global_position = $Flags/NightFlags/Flag7.global_position + Vector2(0, -50)
+		await get_tree().create_timer(0.80).timeout
+		$player_night/Camera2D.global_position = $Doors/NightDoors/Door4.global_position + Vector2(0, -50)
 		await get_tree().create_timer(1.5).timeout
-		$Doors/NightDoors/Door3/Camera2D.position = Vector2(0, -100)
-		$Doors/NightDoors/Door3/Camera2D.zoom = Vector2.ONE
-		$Doors/NightDoors/Door3/Camera2D.make_current()
+		$player_night/Camera2D.global_position = $Doors/NightDoors/Door3.global_position + Vector2(0, -50)
+		await get_tree().create_timer(0.80).timeout
+		$player_night/Camera2D.global_position = $Flags/NightFlags/Flag6.global_position + Vector2(0, -50)
 		await get_tree().create_timer(1.5).timeout
-		$Tent/tent/Camera2D.zoom = Vector2.ONE
-		$Tent/tent/Camera2D.make_current()
+		$player_night/Camera2D.global_position = $Doors/NightDoors/Door2.global_position + Vector2(0, -50)
 		await get_tree().create_timer(1.5).timeout
-		$Doors/NightDoors/Door2/Camera2D.position = Vector2(0, -100)
-		$Doors/NightDoors/Door2/Camera2D.zoom = Vector2.ONE
-		$Doors/NightDoors/Door2/Camera2D.make_current()
+		$player_night/Camera2D.global_position = $Flags/NightFlags/Flag5.global_position + Vector2(0, -50)
 		await get_tree().create_timer(1.5).timeout
-		$Flags/Flag4/Camera2D.zoom = Vector2.ONE
-		$Flags/Flag4/Camera2D.make_current()
+		$player_night/Camera2D.global_position = $Tent/tent.global_position + Vector2(0, -50)
 		await get_tree().create_timer(1.5).timeout
-		$Flags/Flag3/Camera2D.zoom = Vector2.ONE
-		$Flags/Flag3/Camera2D.make_current()
+		$CanvasLayer/Bottom_Text.show()
+		$CanvasLayer/Bottom_Text/AnimationPlayer.play("typewriter")
+		$player_night/Camera2D.global_position = $Doors/Door1.global_position + Vector2(0, -50)
 		await get_tree().create_timer(1.5).timeout
-		$Flags/Flag2/Camera2D.zoom = Vector2.ONE
-		$Flags/Flag2/Camera2D.make_current()
+		$player_night/Camera2D.global_position = $Flags/Flag4.global_position + Vector2(0, -50)
 		await get_tree().create_timer(1.5).timeout
-		$Flags/Flag1/Camera2D.zoom = Vector2.ONE
-		$Flags/Flag1/Camera2D.make_current()
+		$player_night/Camera2D.global_position = $Flags/Flag3.global_position + Vector2(0, -50)
 		await get_tree().create_timer(1.5).timeout
-		$player/Camera2D.make_current()
+		$player_night/Camera2D.global_position = $Flags/Flag2.global_position + Vector2(0, -50)
 		await get_tree().create_timer(1.5).timeout
-		$player/Camera2D.zoom = Vector2.ONE * 2
+		$player_night/Camera2D.global_position = $Flags/Flag1.global_position + Vector2(0, -50)
 		await get_tree().create_timer(1.5).timeout
-		$player/Camera2D.zoom = Vector2.ONE
+		$player_night/Camera2D.global_position = $player_night.global_position + Vector2(0, -50)
+		$player_night/Camera2D.zoom = Vector2.ONE * 3
+		await get_tree().create_timer(1.5).timeout
+		$player_night/Camera2D.zoom = Vector2.ONE * 2
+		await get_tree().create_timer(1.5).timeout
+		$player_night/Camera2D.zoom = Vector2.ONE * 1
 		await get_tree().create_timer(1.5).timeout
 		$CanvasLayer/Water_transition.show()
 		$CanvasLayer/Water_transition/AnimatedSprite2D.play("fade_in")
 		await $CanvasLayer/Water_transition/AnimatedSprite2D.animation_finished
 		get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
+
+func _on_night_killzone_1_body_entered(body: Node2D) -> void:
+	if body.name == "player_night":
+		$map_night/Particles/Night_Particles/Water1OneShot4.emitting = true
+		body.respawn()
